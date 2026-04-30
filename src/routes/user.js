@@ -1,0 +1,15 @@
+const express = require("express")
+const userrouter = express.Router()
+const {bodyvalidator,validator}= require("../middleware/validate")
+const {getuser,updateuser,deleteuser,updateuserpassword} = require("../controllers/user")
+const {signup,login}=require("../controllers/authController")
+const authorization = require("../middleware/authorization")
+const user = require("../models/user")
+userrouter.post("/signup",bodyvalidator,validator,signup)
+userrouter.post("/login",login)
+userrouter.get("/getuser",authorization,getuser)
+userrouter.put("/updateuser",authorization,updateuser)
+userrouter.delete("/deleteuser",authorization,deleteuser)
+userrouter.post("/updateuser",authorization,updateuserpassword)
+
+module.exports= userrouter;
